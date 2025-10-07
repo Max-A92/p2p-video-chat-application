@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2P Video Chat</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="permission-dialog" class="dialog active">
+    <div class="dialog-content">
+      <div class="icon">📹</div>
+      <h2>Kamera & Mikrofon benötigt</h2>
+      <p>Diese App benötigt Zugriff auf Ihre Kamera und Ihr Mikrofon.</p>
+      <button id="request-permission-btn" class="btn primary">Zugriff erlauben</button>
+    </div>
+  </div>
+
+  <div id="room-dialog" class="dialog">
+    <div class="dialog-content">
+      <h2>Raum beitreten</h2>
+      <p>Geben Sie einen Raumnamen ein:</p>
+      <input type="text" id="room-name-input" placeholder="z.B. mein-raum" autocomplete="off">
+      <div id="room-error" class="error"></div>
+      <div class="actions">
+        <button id="join-room-btn" class="btn primary">Beitreten</button>
+        <button id="cancel-room-btn" class="btn secondary">Abbrechen</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="error-dialog" class="dialog">
+    <div class="dialog-content">
+      <div class="icon error">⚠️</div>
+      <h2>Fehler</h2>
+      <p id="error-message"></p>
+      <button id="error-ok-btn" class="btn primary">OK</button>
+    </div>
+  </div>
+
+  <div id="room-full-dialog" class="dialog">
+    <div class="dialog-content">
+      <div class="icon warning">🚫</div>
+      <h2>Raum ist voll</h2>
+      <p>Dieser Raum hat bereits 2 Teilnehmer.</p>
+      <button id="room-full-ok-btn" class="btn primary">Anderen Raum wählen</button>
+    </div>
+  </div>
+
+  <div id="waiting-dialog" class="dialog">
+    <div class="dialog-content">
+      <div class="spinner"></div>
+      <h2>Warte auf Teilnehmer...</h2>
+      <p>Raum: <strong id="current-room-name"></strong></p>
+    </div>
+  </div>
+
+  <main id="video-container" class="hidden">
+    <div class="videos">
+      <div class="video-box">
+        <video id="local-video" autoplay muted playsinline></video>
+        <span class="label">Sie</span>
+      </div>
+      <div class="video-box">
+        <video id="remote-video" autoplay playsinline></video>
+        <span class="label">Partner</span>
+      </div>
+    </div>
+    <button id="leave-btn" class="btn danger">Raum verlassen</button>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
